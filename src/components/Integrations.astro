@@ -1,0 +1,26 @@
+---
+const providers = [
+  { name: "Cloudflare", note: "Zones · DNS · SSL · WAF" },
+  { name: "Namecheap", note: "Nameserver updates" },
+  { name: "GoDaddy", note: "Nameserver updates" },
+  { name: "Dynadot", note: "Nameserver updates" },
+];
+---
+
+<section class="py-16 border-y border-dark-border bg-dark-surface/30">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <p class="text-zinc-500 text-sm font-medium tracking-widest mb-3">CONNECT YOUR PROVIDERS</p>
+    <p class="text-zinc-400 text-sm mb-10 max-w-xl mx-auto">
+      Cloudflare powers zone, DNS, SSL, and pipeline automation. Add registrar keys to push
+      nameserver changes automatically.
+    </p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      {providers.map(p => (
+        <div class="p-5 rounded-xl border border-dark-border bg-dark-bg hover:border-brand-primary/40 transition-colors">
+          <div class="text-lg font-bold text-white">{p.name}</div>
+          <div class="text-xs text-zinc-500 mt-1">{p.note}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

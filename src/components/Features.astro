@@ -1,0 +1,36 @@
+---
+import { GitBranch, Network, ShieldCheck, Store, Radar, Boxes, Lock, BarChart3, Users } from 'lucide-react';
+
+const features = [
+  { icon: GitBranch, title: "Cloudflare Pipeline", desc: "Add a domain to Cloudflare and update your registrar's nameservers in one automated workflow." },
+  { icon: Network, title: "DNS Management", desc: "Create, edit, and delete DNS records across every domain in your portfolio from a single view." },
+  { icon: ShieldCheck, title: "SSL Monitoring", desc: "Track certificate status across all zones and get notified well before anything expires." },
+  { icon: Store, title: "Domain Marketplace", desc: "Configure sale pages and pricing, then manage buyer offers and orders with built-in escrow." },
+  { icon: Radar, title: "Drop-Watch", desc: "Monitor dropping and expiring domains with keyword, length, and content filters to catch the good ones." },
+  { icon: Boxes, title: "Bulk Operations", desc: "Select and act on hundreds of domains at once — list, price, update NS, or change DNS in bulk." },
+  { icon: Lock, title: "Security & WAF Rules", desc: "Per-domain IP allow/block rules and security event logging to keep your zones protected." },
+  { icon: BarChart3, title: "Portfolio Analytics", desc: "Traffic and engagement across your portfolio, plus per-listing analytics for your for-sale pages." },
+  { icon: Users, title: "Teams & Roles", desc: "Invite teammates with role-based access, email verification, and a full security audit log." },
+];
+---
+
+<section id="features" class="py-24 bg-dark-surface border-y border-dark-border">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Everything your portfolio needs</h2>
+      <p class="text-zinc-400 max-w-2xl mx-auto">From DNS automation to selling domains, openDNM replaces a stack of spreadsheets and SaaS subscriptions with one platform you host yourself.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {features.map((feature) => (
+        <div class="p-6 rounded-2xl bg-dark-bg border border-dark-border hover:border-brand-primary/50 transition-colors group">
+          <div class="w-12 h-12 rounded-lg bg-dark-surface border border-dark-border flex items-center justify-center mb-4 group-hover:bg-brand-primary/10 group-hover:text-brand-primary transition-colors">
+            <feature.icon className="w-6 h-6" />
+          </div>
+          <h3 class="text-xl font-bold mb-2 text-white">{feature.title}</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">{feature.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

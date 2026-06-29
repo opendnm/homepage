@@ -1,0 +1,68 @@
+---
+import { Disc as Discord, Star, Mail } from 'lucide-react';
+
+const socials = [
+  { icon: Star, href: "https://github.com/opendnm", label: "GitHub" },
+  { icon: Discord, href: "#", label: "Discord" },
+  { icon: Mail, href: "mailto:business@opendnm.com", label: "Email" },
+];
+
+const columns = [
+  {
+    title: "Product",
+    links: [
+      { label: "Features", href: "#features" },
+      { label: "Marketplace", href: "#marketplace" },
+      { label: "How it Works", href: "#how-it-works" },
+      { label: "FAQ", href: "#faq" },
+    ],
+  },
+  {
+    title: "Project",
+    links: [
+      { label: "GitHub", href: "https://github.com/opendnm" },
+      { label: "Documentation", href: "https://github.com/opendnm" },
+      { label: "Issues", href: "https://github.com/opendnm" },
+      { label: "License (AGPL-3.0)", href: "https://www.gnu.org/licenses/agpl-3.0.html" },
+    ],
+  },
+];
+---
+<footer class="pt-20 pb-10 border-t border-dark-border bg-dark-bg">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+      <div class="col-span-2">
+        <a href="/" class="flex items-center gap-2 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-brand-primary flex items-center justify-center text-white font-bold">O</div>
+          <span class="font-bold text-xl tracking-tight">openDNM</span>
+        </a>
+        <p class="text-zinc-500 max-w-xs mb-6">
+          The open source, self-hosted domain portfolio and marketplace platform for investors and teams.
+        </p>
+        <div class="flex gap-4">
+          {socials.map(social => (
+            <a href={social.href} target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-brand-primary transition-colors" aria-label={social.label}>
+              <social.icon className="w-5 h-5" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {columns.map(col => (
+        <div>
+          <h4 class="text-white font-bold mb-6">{col.title}</h4>
+          <ul class="space-y-4 text-zinc-500 text-sm font-medium">
+            {col.links.map(link => (
+              <li><a href={link.href} class="hover:text-white transition-colors">{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="pt-8 border-t border-dark-border flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-zinc-600 text-xs">© 2026 openDNM Project · Licensed under GNU AGPL-3.0.</p>
+     
+    </div>
+  </div>
+</footer>

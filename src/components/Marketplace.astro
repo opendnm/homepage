@@ -1,0 +1,60 @@
+---
+import { Tag, Handshake, Lock, ArrowRight } from 'lucide-react';
+
+const steps = [
+  {
+    icon: Tag,
+    title: "List",
+    desc: "Turn any idle domain into a hosted sale page. Set a price, write a pitch, and publish in seconds.",
+    foot: "{listed} of {total} domains listed",
+  },
+  {
+    icon: Handshake,
+    title: "Negotiate",
+    desc: "Buyers send offers straight to your dashboard. Review, counter, accept, or decline — no third-party broker.",
+    foot: "Pending · in escrow · total",
+  },
+  {
+    icon: Lock,
+    title: "Close in escrow",
+    desc: "Accepted offers become orders held in escrow until transfer completes, so both sides stay protected.",
+    foot: "In escrow · completed",
+  },
+];
+---
+
+<section id="marketplace" class="py-24 border-b border-dark-border">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-primary/30 bg-brand-primary/10 text-brand-primary text-xs font-medium mb-4">
+        Built-in marketplace
+      </div>
+      <h2 class="text-3xl md:text-5xl font-bold mb-4">Sell domains without leaving your dashboard</h2>
+      <p class="text-zinc-400 max-w-2xl mx-auto">
+        Most tools stop at managing domains. openDNM takes them all the way to a sale —
+        listings, offers, and escrow-backed orders, fully self-hosted.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {steps.map((step, i) => (
+        <div class="relative p-8 rounded-2xl bg-dark-surface border border-dark-border">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-12 h-12 rounded-lg bg-brand-primary/10 text-brand-primary flex items-center justify-center">
+              <step.icon className="w-6 h-6" />
+            </div>
+            <span class="text-5xl font-bold text-white/5">0{i + 1}</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">{step.title}</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-6">{step.desc}</p>
+          <div class="pt-4 border-t border-dark-border text-xs text-zinc-500 font-mono">{step.foot}</div>
+          {i < steps.length - 1 && (
+            <div class="hidden md:flex absolute top-1/2 -right-3 z-10 w-6 h-6 rounded-full bg-dark-bg border border-dark-border items-center justify-center text-zinc-500">
+              <ArrowRight className="w-3 h-3" />
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

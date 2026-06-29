@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #6366f1;
+  --color-brand-secondary: #4f46e5;
+  --color-brand-accent: #a78bfa;
+  --color-dark-bg: #030303;
+  --color-dark-surface: #0a0a0a;
+  --color-dark-border: #1a1a1a;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-dark-bg);
+    color: #ffffff;
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: transparent;
+    margin: 0;
+  }
+
+  /* Reserve space for the fixed header when jumping to anchors */
+  :target {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@layer utilities {
+  .bg-dot-grid {
+    background-image: radial-gradient(circle, #222 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Radial brand glow used behind the hero and CTA sections */
+  .glow-bg {
+    background: radial-gradient(
+      circle at center,
+      color-mix(in oklab, var(--color-brand-primary) 55%, transparent) 0%,
+      transparent 70%
+    );
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(
+      to right,
+      var(--color-brand-primary),
+      var(--color-brand-accent)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}

@@ -1,0 +1,51 @@
+---
+import { Check, X } from 'lucide-react';
+
+const rows = [
+  { f: "Cloudflare + registrar automation", old: "Manual", new: true },
+  { f: "SSL & expiry monitoring", old: false, new: true },
+  { f: "Built-in marketplace & escrow", old: false, new: true },
+  { f: "Drop-watch / domain catching", old: false, new: true },
+  { f: "Team roles & audit logs", old: "Limited", new: true },
+  { f: "Data ownership", old: "Vendor lock-in", new: "Self-hosted · 100% yours" },
+  { f: "Cost", old: "$$$ monthly", new: "Free · AGPL-3.0" },
+];
+---
+
+<section class="py-24 bg-dark-surface/20">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-5xl font-bold mb-4">Why openDNM?</h2>
+      <p class="text-zinc-400">The difference between "keeping track" and "staying in control".</p>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse min-w-150">
+        <thead>
+          <tr class="border-b border-dark-border">
+            <th class="py-6 px-4 text-zinc-500 font-medium">Capability</th>
+            <th class="py-6 px-4 text-zinc-500 font-medium italic">Spreadsheets & SaaS tools</th>
+            <th class="py-6 px-4 text-brand-primary font-bold">openDNM</th>
+          </tr>
+        </thead>
+        <tbody class="text-zinc-300">
+          {rows.map(row => (
+            <tr class="border-b border-dark-border group hover:bg-white/2 transition-colors">
+              <td class="py-6 px-4 font-medium text-white">{row.f}</td>
+              <td class="py-6 px-4 text-zinc-500">
+                {row.old === false ? <X className="w-5 h-5 text-zinc-700" /> : row.old}
+              </td>
+              <td class="py-6 px-4">
+                {row.new === true ? (
+                  <div class="flex items-center gap-2 text-emerald-400 font-semibold">
+                    <Check className="w-5 h-5" /> Included
+                  </div>
+                ) : <span class="text-white font-semibold">{row.new}</span>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

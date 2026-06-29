@@ -1,0 +1,35 @@
+---
+const faqs = [
+  {
+    q: "Is it really free and open source?",
+    a: "Yes. openDNM is licensed under the GNU AGPL-3.0 and you can self-host it for free, forever. A separate commercial license is available for organizations that can't comply with the AGPL.",
+  },
+  {
+    q: "Which providers are supported?",
+    a: "Cloudflare is the core integration and powers zone, DNS, SSL, and pipeline automation. Registrar nameserver updates are supported for Namecheap, GoDaddy, and Dynadot, with more on the way.",
+  },
+  {
+    q: "Do I need Cloudflare to use it?",
+    a: "Cloudflare must be connected first — it's required for DNS management and the add-to-Cloudflare pipeline. Registrar keys are optional and only needed for automatic nameserver updates.",
+  },
+  {
+    q: "What do I need to run it?",
+    a: "Just Docker and Docker Compose on a Linux server or VPS. The stack includes a FastAPI backend, a React Router dashboard, PostgreSQL, and a Redis-backed job queue.",
+  },
+  {
+    q: "Can I use it for a team or business?",
+    a: "Absolutely. openDNM includes role-based access, email-verified accounts, and a security audit log. For commercial use beyond the AGPL terms, reach out about a commercial license.",
+  },
+];
+---
+<section id="faq" class="py-24 max-w-3xl mx-auto px-6">
+  <h2 class="text-3xl font-bold mb-12 text-center">Frequently asked questions</h2>
+  <div class="space-y-6">
+    {faqs.map(faq => (
+      <div class="p-6 rounded-xl bg-dark-surface border border-dark-border">
+        <h3 class="text-lg font-bold text-white mb-2">{faq.q}</h3>
+        <p class="text-zinc-400 leading-relaxed">{faq.a}</p>
+      </div>
+    ))}
+  </div>
+</section>

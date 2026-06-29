@@ -1,0 +1,66 @@
+---
+import { Radar, ScanSearch, SlidersHorizontal, Bell } from 'lucide-react';
+
+const filters = [
+  { icon: ScanSearch, title: "Keyword matching", desc: "Include or exclude domains by the keywords you actually want." },
+  { icon: SlidersHorizontal, title: "Length & content rules", desc: "Min/max length limits and an optional no-adult filter cut the noise." },
+  { icon: Bell, title: "Get notified", desc: "Surfaces matching drops in your dashboard so you never miss a name." },
+];
+
+const drops = [
+  { domain: "quanta.io", len: 6, status: "Dropping", tone: "text-amber-400 bg-amber-400/10" },
+  { domain: "vaultpay.co", len: 8, status: "Pending delete", tone: "text-sky-400 bg-sky-400/10" },
+  { domain: "nimbus.app", len: 6, status: "Available", tone: "text-emerald-400 bg-emerald-400/10" },
+  { domain: "forgelabs.dev", len: 9, status: "Dropping", tone: "text-amber-400 bg-amber-400/10" },
+];
+---
+
+<section class="py-24 max-w-7xl mx-auto px-6">
+  <div class="grid lg:grid-cols-2 gap-16 items-center">
+    <div>
+      <div class="inline-flex items-center gap-2 text-brand-primary mb-4">
+        <Radar className="w-5 h-5" />
+        <span class="text-sm font-semibold uppercase tracking-widest">Drop-Watch</span>
+      </div>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Catch the domains worth catching</h2>
+      <p class="text-zinc-400 mb-8 leading-relaxed">
+        Drop-Watch continuously scans expiring and dropping domains and filters them
+        down to exactly what fits your strategy — so you can act before they're gone.
+      </p>
+      <div class="space-y-6">
+        {filters.map(f => (
+          <div class="flex gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-lg bg-dark-surface border border-dark-border flex items-center justify-center text-brand-primary">
+              <f.icon className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 class="font-bold text-white mb-1">{f.title}</h3>
+              <p class="text-zinc-400 text-sm">{f.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="relative group">
+      <div class="absolute -inset-1 bg-linear-to-r from-brand-primary to-purple-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+      <div class="relative rounded-2xl border border-dark-border bg-dark-surface overflow-hidden">
+        <div class="px-5 py-3 border-b border-dark-border flex items-center justify-between">
+          <span class="text-sm font-semibold text-white">Dropping domains</span>
+          <span class="text-xs text-zinc-500 font-mono">len 6–9 · no-adult</span>
+        </div>
+        <div class="divide-y divide-dark-border">
+          {drops.map(d => (
+            <div class="px-5 py-4 flex items-center justify-between hover:bg-white/5 transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-zinc-200 font-mono">{d.domain}</span>
+                <span class="text-xs text-zinc-600">{d.len} chars</span>
+              </div>
+              <span class={`text-xs font-medium px-2 py-1 rounded-full ${d.tone}`}>{d.status}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

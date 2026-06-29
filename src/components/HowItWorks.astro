@@ -1,0 +1,51 @@
+---
+const steps = [
+  { n: 1, title: "Clone & configure", desc: "Copy .env.example, then set your Postgres password, a SECRET_KEY, and your APP_URL." },
+  { n: 2, title: "docker compose up", desc: "One command brings up the API, the web dashboard, PostgreSQL, and the job queue." },
+  { n: 3, title: "Create your admin & connect APIs", desc: "Open the dashboard, create the first admin account, then add your Cloudflare token in Settings." },
+];
+---
+
+<section id="how-it-works" class="py-24 max-w-7xl mx-auto px-6">
+  <div class="grid lg:grid-cols-2 gap-16 items-center">
+    <div>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">
+        Self-hosted in minutes
+      </h2>
+      <div class="space-y-8">
+        {steps.map((step, i) => (
+          <div class="flex gap-4">
+            <div class={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold ${i === 0 ? 'bg-brand-primary text-white' : 'bg-dark-surface border border-dark-border text-zinc-400'}`}>
+              {step.n}
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white mb-2">{step.title}</h3>
+              <p class="text-zinc-400 text-sm">{step.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="relative group">
+      <div class="absolute -inset-1 bg-linear-to-r from-brand-primary to-purple-600 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+      <div class="relative bg-[#0d1117] rounded-lg border border-dark-border p-5 font-mono text-sm overflow-x-auto">
+        <div class="flex gap-2 mb-4 border-b border-gray-800 pb-3">
+          <div class="w-3 h-3 rounded-full bg-red-500"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500"></div>
+        </div>
+        <code class="block text-zinc-300 leading-relaxed">
+          <span class="text-zinc-600"># clone the repository</span><br />
+          <span class="text-emerald-400">$</span> git clone https://github.com/opendnm/template.git<br />
+          <span class="text-emerald-400">$</span> cd opendnm-dir<br /><br />
+          <span class="text-zinc-600"># configure your environment</span><br />
+          <span class="text-emerald-400">$</span> cp .env.example .env<br /><br />
+          <span class="text-zinc-600"># bring the whole stack up</span><br />
+          <span class="text-emerald-400">$</span> docker compose up -d<br /><br />
+          <span class="text-zinc-500">→ dashboard ready on</span> <span class="text-brand-accent">:3000</span>
+        </code>
+      </div>
+    </div>
+  </div>
+</section>

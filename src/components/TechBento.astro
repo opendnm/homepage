@@ -1,0 +1,52 @@
+---
+import { Server, Database, Cloud, Workflow, Container } from 'lucide-react';
+---
+
+<section class="py-24 bg-[#030303]">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Engineered to self-host</h2>
+      <p class="text-zinc-400 max-w-2xl mx-auto">A pragmatic, boring-on-purpose stack: a Python API, a Postgres database, and a React dashboard — all running on your own infrastructure.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[240px]">
+      <div class="md:col-span-2 bg-dark-surface border border-white/5 rounded-3xl p-8 flex flex-col justify-between">
+        <Server className="text-brand-primary w-10 h-10" />
+        <div>
+          <h3 class="text-2xl font-bold text-white mb-2">FastAPI Core</h3>
+          <p class="text-zinc-500 text-sm">An async Python backend with JWT auth, rate limiting, and a typed React Router v8 frontend talking to it over a clean API.</p>
+        </div>
+      </div>
+
+      <div class="bg-dark-surface border border-white/5 rounded-3xl p-8 flex flex-col justify-between">
+        <Database className="text-zinc-400 w-8 h-8" />
+        <h3 class="text-lg font-bold text-white leading-tight">PostgreSQL <br/><span class="text-zinc-500 text-xs font-normal">Your data, your database</span></h3>
+      </div>
+
+      <div class="bg-dark-surface border border-white/5 rounded-3xl p-8 flex flex-col justify-between">
+        <Workflow className="text-zinc-400 w-8 h-8" />
+        <h3 class="text-lg font-bold text-white leading-tight">Background Jobs <br/><span class="text-zinc-500 text-xs font-normal">Redis-backed task queue</span></h3>
+      </div>
+
+      <div class="md:col-span-3 bg-linear-to-r from-zinc-900 to-black border border-white/5 rounded-3xl p-8 flex items-center gap-12">
+        <div class="hidden md:block shrink-0">
+          <div class="w-16 h-16 rounded-full bg-brand-primary/20 flex items-center justify-center">
+            <Cloud className="text-brand-primary w-8 h-8" />
+          </div>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold text-white mb-2">Cloudflare-native automation</h3>
+          <p class="text-zinc-500 max-w-2xl text-sm leading-relaxed">
+            Built on the official Cloudflare API. Provision zones, manage DNS and SSL, and push
+            WAF rules — then chain registrar nameserver updates for Namecheap, GoDaddy, and Dynadot.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-dark-surface border border-white/5 rounded-3xl p-8 flex flex-col justify-between">
+        <Container className="text-zinc-400 w-8 h-8" />
+        <h3 class="text-lg font-bold text-white leading-tight">Docker Compose <br/><span class="text-zinc-500 text-xs font-normal">One command to run it all</span></h3>
+      </div>
+    </div>
+  </div>
+</section>
